@@ -1,0 +1,120 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Каталог товаров{% endblock %}
+
+{% block content %}
+    <h1>Каталог товаров</h1>
+    
+    <div class="catalog-layout">
+        <aside class="filters-sidebar">
+            <h3>Фильтры</h3>
+            
+            <form method="GET" action="{% url 'catalog' %}" id="filter-form">
+                <div class="filter-group">
+                    <h4>Категория</h4>
+                    <select name="category" class="filter-select">
+                        <option value="Все" {% if filters.category == 'Все' or not filters.category %}selected{% endif %}>Все категории</option>
+                        {% for code, name in categories %}
+                            <option value="{{ code }}" {% if filters.category == code %}selected{% endif %}>{{ name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <h4>Цена</h4>
+                    <div class="price-inputs">
+                        <input type="number" name="min_price" placeholder="От" value="{{ filters.min_price }}" min="0">
+                        <input type="number" name="max_price" placeholder="До" value="{{ filters.max_price }}" min="0">
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <h4>Наличие</h4>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="in_stock" value="1" {% if filters.in_stock %}checked{% endif %}>
+                        Только в наличии
+                    </label>
+                </div>
+                <div class="filter-group">
+                    <h4>Сортировка</h4>
+                    <select name="sort_by" class="filter-select">
+                        <option value="-created_at" {% if filters.sort_by == '-created_at' %}selected{% endif %}>Сначала новые</option>
+                        <option value="created_at" {% if filters.sort_by == 'created_at' %}selected{% endif %}>Сначала старые</option>
+                        <option value="price_asc" {% if filters.sort_by == 'price_asc' %}selected{% endif %}>Сначала дешевые</option>
+                        <option value="price_desc" {% if filters.sort_by == 'price_desc' %}selected{% endif %}>Сначала дорогие</option>
+                        <option value="name_asc" {% if filters.sort_by == 'name_asc' %}selected{% endif %}>По названию (А-Я)</option>
+                        <option value="name_desc" {% if filters.sort_by == 'name_desc' %}selected{% endif %}>По названию (Я-А)</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button type="submit" class="btn">Применить</button>
+                    <a href="{% url 'catalog' %}" class="btn btn-secondary">Сбросить</a>
+                </div>
+            </form>
+        </aside>
+        <div class="catalog-content">
+            <div class="results-info">
+                Найдено товаров: {{ page_obj.paginator.count }}
+            </div>
+            <div class="product-grid">
+                {% for product in page_obj %}
+                    <div class="product-card">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.title }}">
+                        {% else %}
+                            <div class="no-image">Нет изображения</div>
+                        {% endif %}
+                        
+                        <h3>{{ product.title }}</h3>
+                        <p class="description">{{ product.description|truncatewords:15 }}</p>
+                        <p class="category">Категория: {{ product.category }}</p>
+                        
+                        <div class="price-block">
+                            <p class="price">{{ product.price }} руб.</p>
+                        </div>
+                        
+                        <p class="stock">В наличии: {{ product.stock|default:"0" }} шт.</p>
+                        
+                        <div class="product-actions">
+                            <a href="{% url 'product_detail' product.id %}" class="btn">Подробнее</a>
+                            {% if product.stock > 0 %}
+                                <button class="btn-add-to-cart">В корзину</button>
+                            {% else %}
+                                <button class="btn-disabled" disabled>Нет в наличии</button>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="no-products">Товаров не найдено. Попробуйте изменить параметры фильтрации.</p>
+                {% endfor %}
+            </div>
+            {% if page_obj.has_other_pages %}
+                <div class="pagination">
+                    {% if page_obj.has_previous %}
+                        <a href="?{% for key, value in filters.items %}{% if value %}{{ key }}={{ value }}&{% endif %}{% endfor %}page=1" class="page-link">&laquo; Первая</a>
+                        <a href="?{% for key, value in filters.items %}{% if value %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}" class="page-link">&lsaquo; Предыдущая</a>
+                    {% endif %}
+
+                    {% for num in page_obj.paginator.page_range %}
+                        {% if page_obj.number == num %}
+                            <span class="page-link active">{{ num }}</span>
+                        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                            <a href="?{% for key, value in filters.items %}{% if value %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ num }}" class="page-link">{{ num }}</a>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if page_obj.has_next %}
+                        <a href="?{% for key, value in filters.items %}{% if value %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.next_page_number }}" class="page-link">Следующая &rsaquo;</a>
+                        <a href="?{% for key, value in filters.items %}{% if value %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.paginator.num_pages }}" class="page-link">Последняя &raquo;</a>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.filter-select').forEach(select => {
+            select.addEventListener('change', function() {
+                document.getElementById('filter-form').submit();
+            });
+        });
+    </script>
+{% endblock %}

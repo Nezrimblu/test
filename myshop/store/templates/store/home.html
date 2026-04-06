@@ -1,0 +1,67 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1>Добро пожаловать в наш магазин!</h1>
+        <p>Лучшие товары по доступным ценам</p>
+        <a href="{% url 'catalog' %}" class="btn">Перейти в каталог</a>
+    </section>
+
+    {% if recent_products %}
+    <section class="featured-products">
+        <h2>Последние поступления</h2>
+        <div class="product-grid">
+            {% for product in recent_products %}
+                <div class="product-card">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.title }}">
+                    {% else %}
+                        <div class="no-image">Нет изображения</div>
+                    {% endif %}
+                    
+                    <h3>{{ product.title }}</h3>
+                    <p class="description">{{ product.description|truncatewords:15 }}</p>
+                    
+                    <div class="price-block">
+                        <p class="price">{{ product.price }} руб.</p>
+                    </div>
+                    
+                    <p class="stock">В наличии: {{ product.stock|default:"0" }} шт.</p>
+                    <a href="{% url 'product_detail' product.id %}" class="btn">Подробнее</a>
+                    <button class="btn-add-to-cart">Добавить в корзину</button>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if new_products %}
+    <section class="featured-products">
+        <h2>Рекомендуем попробовать</h2>
+        <div class="product-grid">
+            {% for product in new_products %}
+                <div class="product-card">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.title }}">
+                    {% else %}
+                        <div class="no-image">Нет изображения</div>
+                    {% endif %}
+                    
+                    <h3>{{ product.title }}</h3>
+                    <p class="description">{{ product.description|truncatewords:15 }}</p>
+                    
+                    <div class="price-block">
+                        <p class="price">{{ product.price }} руб.</p>
+                    </div>
+                    
+                    <p class="stock">В наличии: {{ product.stock|default:"0" }} шт.</p>
+                    <a href="{% url 'product_detail' product.id %}" class="btn">Подробнее</a>
+                    <button class="btn-add-to-cart">Добавить в корзину</button>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+{% endblock %}

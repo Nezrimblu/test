@@ -1,0 +1,47 @@
+@startuml
+actor "Посетитель сайта" as user
+actor "Администратор" as admin
+rectangle "Веб-сайт на Django" {
+  
+  rectangle "Публичная часть" {
+    usecase "Главная страница" as UC1
+    usecase "Каталог товаров" as UC2
+    usecase "Карточка товара" as UC3
+    usecase "О компании" as UC4
+    usecase "Новости" as UC5
+    usecase "Поиск товаров" as UC6
+  }
+  
+  rectangle "Административная часть" {
+    usecase "Вход в админ-панель" as UC7
+    usecase "Управление товарами" as UC8
+    usecase "Управление новостями" as UC9
+    usecase "Управление информацией о компании" as UC10
+  }
+}
+
+database "База данных SQLite" as db
+
+user --> UC1
+user --> UC2
+user --> UC3
+user --> UC4
+user --> UC5
+user --> UC6
+
+admin --> UC7
+admin --> UC8
+admin --> UC9
+admin --> UC10
+
+UC1 ..> db : чтение
+UC2 ..> db : чтение
+UC3 ..> db : чтение
+UC4 ..> db : чтение
+UC5 ..> db : чтение
+UC6 ..> db : чтение
+UC8 ..> db : чтение/запись
+UC9 ..> db : чтение/запись
+UC10 ..> db : чтение/запись
+
+@enduml

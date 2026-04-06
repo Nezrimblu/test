@@ -1,0 +1,46 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Поиск: {{ query }}{% endblock %}
+
+{% block content %}
+    <h1>Результаты поиска: "{{ query }}"</h1>
+    
+    <div class="results-info">
+        Найдено товаров: {{ products.count }}
+    </div>
+
+    <div class="product-grid">
+        {% for product in products %}
+            <div class="product-card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.title }}">
+                {% else %}
+                    <div class="no-image">Нет изображения</div>
+                {% endif %}
+                
+                {% if product.discount > 0 %}
+                    <div class="discount-badge">-{{ product.discount }}%</div>
+                {% endif %}
+                
+                <h3>{{ product.title }}</h3>
+                <p class="description">{{ product.description|truncatewords:15 }}</p>
+                <p class="category">Категория: {{ product.get_category_display }}</p>
+                
+                <div class="price-block">
+                    {% if product.discount > 0 %}
+                        <p class="old-price">{{ product.price }} руб.</p>
+                        <p class="price">{{ product.discounted_price }} руб.</p>
+                    {% else %}
+                        <p class="price">{{ product.price }} руб.</p>
+                    {% endif %}
+                </div>
+                
+                <p class="stock">В наличии: {{ product.stock|default:"0" }} шт.</p>
+                
+                <a href="{% url 'product_detail' product.id %}" class="btn">Подробнее</a>
+            </div>
+        {% empty %}
+            <p class="no-products">По вашему запросу ничего не найдено.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

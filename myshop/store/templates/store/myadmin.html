@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Админка - Управление товарами</title>
+    <style>
+        body { font-family: Arial; margin: 0; padding: 0px; background: #f4f4f4; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .nav { background: #333; padding: 15px; margin-bottom: 20px; }
+        .nav a {margin-left: 130px; color: white; margin-right: 15px; text-decoration: none; }
+        .nav a:hover { text-decoration: underline; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .btn { display: inline-block; padding: 10px 20px; background: #28a745; color: white; text-decoration: none; border-radius: 5px; }
+        .btn-danger { background: #dc3545; }
+        .btn-edit { background: #ffc107; color: black; }
+        table { width: 100%; background: white; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #333; color: white; }
+        tr:hover { background: #f5f5f5; }
+        .footer { background: #333; color: white; text-align: center; padding: 20px; margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <div class="container">
+            <a href="/">Главная</a>
+            <a href="/about/">О компании</a>
+            <a href="/news/">Новости</a>
+            <a href="/catalog/">Каталог</a>
+            <a href="/myadmin/">Админка</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Управление товарами</h1>
+            <a href="/myadmin/product/add/" class="btn">+ Добавить товар</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th>Категория</th>
+                    <th>Цена</th>
+                    <th>В наличии</th>
+                    <th>Дата</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>{{ product.id }}</td>
+                    <td>{{ product.title }}</td>
+                    <td>{{ product.category }}</td>
+                    <td>{{ product.price }} руб.</td>
+                    <td>{{ product.stock }}</td>
+                    <td>{{ product.created_at|date:"d.m.Y" }}</td>
+                    <td>
+                        <a href="/myadmin/product/edit/{{ product.id }}/" class="btn-edit" style="padding: 5px 10px; border-radius: 3px; text-decoration: none;">✏️</a>
+                        <a href="/myadmin/product/delete/{{ product.id }}/" class="btn-danger" style="padding: 5px 10px; border-radius: 3px; text-decoration: none; color: white;" onclick="return confirm('Точно удалить?')">🗑️</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" style="text-align: center;">Товаров пока нет</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 Интернет-магазин</p>
+    </div>
+</body>
+</html>

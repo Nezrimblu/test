@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ action }} товар</title>
+    <style>
+        body { font-family: Arial; margin: 0; padding: 20px; background: #f4f4f4; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .nav { background: #333; padding: 15px; margin-bottom: 20px; }
+        .nav a { color: white; margin-right: 15px; text-decoration: none; }
+        .form { background: white; padding: 30px; border-radius: 5px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 3px; }
+        .form-group textarea { height: 150px; }
+        .btn { padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        .btn-cancel { background: #6c757d; }
+        .footer { background: #333; color: white; text-align: center; padding: 20px; margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <div class="container">
+            <a href="/">Главная</a>
+            <a href="/about/">О компании</a>
+            <a href="/news/">Новости</a>
+            <a href="/catalog/">Каталог</a>
+            <a href="/myadmin/">Админка</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>{{ action }} товар</h1>
+        
+        <div class="form">
+            <form method="POST">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label>Название товара:</label>
+                    <input type="text" name="title" value="{{ product.title|default:'' }}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Описание:</label>
+                    <textarea name="description" required>{{ product.description|default:'' }}</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Категория:</label>
+                    <select name="category" required>
+                        <option value="">Выберите категорию</option>
+                        {% for code, name in categories %}
+                        <option value="{{ code }}" {% if product.category == code %}selected{% endif %}>{{ name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Цена (руб):</label>
+                    <input type="number" name="price" step="0.01" value="{{ product.price|default:'' }}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Количество в наличии:</label>
+                    <input type="number" name="stock" value="{{ product.stock|default:0 }}" required>
+                </div>
+                
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn">Сохранить</button>
+                    <a href="/myadmin/" class="btn btn-cancel" style="color: white; text-decoration: none;">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 Интернет-магазин</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>О компании</title>
+    <style>
+        body { font-family: Arial; margin: 0; padding: 0px; background: #f4f4f4; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .nav { background: #333; padding: 15px; margin-bottom: 20px; }
+        .nav a {margin-left: 130px; color: white; margin-right: 15px; text-decoration: none; }
+        .nav a:hover { text-decoration: underline; }
+        .about-block { background: white; padding: 30px; border-radius: 5px; margin-bottom: 20px; }
+        .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 30px; }
+        .feature { background: white; padding: 20px; border-radius: 5px; text-align: center; }
+        .footer { background: #333; color: white; text-align: center; padding: 20px; margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <div class="container">
+            <a href="/">Главная</a>
+            <a href="/about/">О компании</a>
+            <a href="/news/">Новости</a>
+            <a href="/catalog/">Каталог</a>
+            <a href="/myadmin/">Админка</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>О компании</h1>
+        
+        {% if company_info %}
+        <div class="about-block">
+            <h2>{{ company_info.title }}</h2>
+            <p>{{ company_info.content|linebreaks }}</p>
+            
+            <h3>Контакты:</h3>
+            <p><strong>Телефон:</strong> {{ company_info.phone }}</p>
+            <p><strong>Email:</strong> {{ company_info.email }}</p>
+            <p><strong>Адрес:</strong> {{ company_info.address }}</p>
+        </div>
+        {% else %}
+        <div class="about-block">
+            <h2>О нашей компании</h2>
+            <p>Наша компания "Вкусная Шаурма" работает с 2023 года. Мы готовим самую вкусную шаурму в городе из свежих продуктов.</p>
+            
+            <p>Наша миссия - кормить людей вкусной, сытной и доступной едой. Мы используем только свежее мясо, овощи и собственные соусы по уникальным рецептам.</p>
+            
+            <h3>Почему выбирают нас:</h3>
+            <ul>
+                <li>Свежие продукты каждый день</li>
+                <li>Собственные рецепты соусов</li>
+                <li>Быстрое обслуживание</li>
+                <li>Уютная атмосфера</li>
+                <li>Доставка по городу</li>
+            </ul>
+            
+            <h3>Контакты:</h3>
+            <p><strong>Телефон:</strong> +7 (999) 123-45-67</p>
+            <p><strong>Email:</strong> info@shaurma.ru</p>
+            <p><strong>Адрес:</strong> г. Москва, ул. Вкусная, д. 1</p>
+        </div>
+        {% endif %}
+        
+        <div class="features">
+            <div class="feature">
+                <h3>🥩 Свежее мясо</h3>
+                <p>Только свежее мясо каждый день</p>
+            </div>
+            <div class="feature">
+                <h3>🥗 Свежие овощи</h3>
+                <p>Овощи привозим каждый день</p>
+            </div>
+            <div class="feature">
+                <h3>🥫 Домашние соусы</h3>
+                <p>Соусы по собственным рецептам</p>
+            </div>
+            <div class="feature">
+                <h3>🚚 Быстрая доставка</h3>
+                <p>Доставим за 30 минут</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 Интернет-магазин</p>
+    </div>
+</body>
+</html>
